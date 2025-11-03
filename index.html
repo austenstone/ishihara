@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ishihara Test Generator</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ishihara Test Generator 🎨</h1>
+      <p class="subtitle">Educational color vision visualization tool</p>
+    </header>
+    
+    <main>
+      <section class="controls">
+        <div class="input-group">
+          <label for="text-input">Text (alphanumeric, max 3 lines)</label>
+          <textarea id="text-input" rows="3" maxlength="50" placeholder="42">42</textarea>
+          <small class="hint">Press Enter for new lines (max 3)</small>
+        </div>
+        
+        <div class="input-group">
+          <label>Color Vision Deficiency Type</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="cvd-type" value="protanopia">
+              Protanopia (Red-blind)
+            </label>
+            <label>
+              <input type="radio" name="cvd-type" value="deuteranopia" checked>
+              Deuteranopia (Green-blind)
+            </label>
+            <label>
+              <input type="radio" name="cvd-type" value="normal">
+              Normal Vision
+            </label>
+          </div>
+          <small class="hint">Determines which confusion line to use</small>
+        </div>
+        
+        <div class="input-group">
+          <label for="color-preset">Base Color</label>
+          <select id="color-preset">
+            <option value="warm_red">Warm Red</option>
+            <option value="cool_blue">Cool Blue</option>
+            <option value="neutral_green">Neutral Green</option>
+            <option value="vivid_orange">Vivid Orange</option>
+            <option value="custom">Custom Color...</option>
+          </select>
+          <input type="color" id="custom-color" value="#FF0000" style="display:none;">
+          <small class="hint">Starting point for the confusion line above</small>
+        </div>
+        
+        <div class="input-group">
+          <label for="density-slider">Dot Density: <span id="density-value">Medium</span></label>
+          <input type="range" id="density-slider" min="1" max="5" value="3" step="1">
+          <small class="hint">Low (faster) → Ultra High (most readable)</small>
+        </div>
+        
+        <div class="input-group">
+          <label for="seed-input">Random Seed</label>
+          <div class="seed-controls">
+            <input type="text" id="seed-input" readonly value="">
+            <button id="regenerate-seed-btn" class="btn-icon" title="Generate new seed">🔄</button>
+          </div>
+        </div>
+        
+        <button id="generate-btn" class="btn-primary">
+          Generate Plate
+        </button>
+      </section>
+      
+      <section class="canvas-container">
+        <canvas id="plate-canvas" width="800" height="800"></canvas>
+        <div class="loading" id="loading" style="display:none;">Generating...</div>
+        <div class="warning" id="warning" style="display:none;"></div>
+      </section>
+      
+      <section class="actions">
+        <button id="download-png-btn" class="btn-secondary">Download PNG</button>
+        <button id="share-btn" class="btn-secondary">Copy Share Link</button>
+      </section>
+    </main>
+    
+    <footer>
+      <p class="disclaimer">
+        ⚠️ This is an educational tool. Clinical color vision testing requires 
+        calibrated printed plates under standardized lighting conditions.
+      </p>
+    </footer>
+  </div>
+  
+  <script src="js/color-science.js"></script>
+  <script src="js/circle-packing.js"></script>
+  <script src="js/text-processor.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
